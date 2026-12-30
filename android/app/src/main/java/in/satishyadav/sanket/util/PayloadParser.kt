@@ -197,7 +197,7 @@ object PayloadParser {
         val queryPart = afterScheme.substringAfter('?', missingDelimiterValue = "")
         val params = parseQueryParams(queryPart)
 
-        val recipients = splitCsvEmails(urlDecodeSafe(addressPart))
+        val recipients = splitCsvEmails(percentDecodeSafe(addressPart))
         val toFromQuery = params["to"]?.let(::splitCsvEmails).orEmpty()
         val cc = params["cc"]?.let(::splitCsvEmails).orEmpty()
         val bcc = params["bcc"]?.let(::splitCsvEmails).orEmpty()
@@ -231,7 +231,7 @@ object PayloadParser {
             val params = parseQueryParams(queryPart)
             ParsedPayload.Sms(
                 raw = raw,
-                recipients = splitCsvEmails(urlDecodeSafe(recipientsPart)),
+                recipients = splitCsvEmails(percentDecodeSafe(recipientsPart)),
                 body = params["body"]?.takeIf { it.isNotEmpty() }
             )
         }
@@ -340,6 +340,10 @@ object PayloadParser {
         input.split(',')
             .map { it.trim() }
             .filter { it.isNotEmpty() }
+
+    /** Decodes `%XX` sequences in URI paths without converting literal `+` into a space. */
+    private fun percentDecodeSafe(value: String): String =
+        urlDecodeSafe(value.replace("+", "%2B"))
 
     private fun urlDecodeSafe(value: String): String =
         try {
