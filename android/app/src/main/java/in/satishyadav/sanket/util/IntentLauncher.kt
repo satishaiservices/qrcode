@@ -8,9 +8,9 @@ import android.content.ContentValues
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
-import android.net.wifi.WifiManager
 import android.net.wifi.WifiNetworkSuggestion
 import android.os.Build
+import android.os.Bundle
 import android.provider.ContactsContract
 import android.provider.Settings
 import java.util.Locale
@@ -148,10 +148,12 @@ object IntentLauncher {
     }
 
     /**
-     * Attempts to register a [WifiNetworkSuggestion] on Android 10+.
-     * Because Sanket intentionally keeps its manifest strictly CAMERA-only (no `CHANGE_WIFI_STATE`),
-     * WEP networks or missing permission fall back cleanly to copying the credentials to clipboard
-     * and opening the system Wi-Fi panel when available.
+     * Connects to a Wi-Fi network without requiring `CHANGE_WIFI_STATE` (keeping Sanket's
+     * manifest strictly CAMERA-only):
+     * - On Android 11+ (API 30+), launches the system [Settings.ACTION_WIFI_ADD_NETWORKS] sheet
+     *   with a [WifiNetworkSuggestion] payload so the user approves the network directly.
+     * - On Android 10 (API 29), for WEP networks, or if unavailable, copies credentials to the
+     *   clipboard and opens the system Wi-Fi panel as a clean fallback.
      */
     fun connectWifi(context: Context, wifi: ParsedPayload.Wifi): LaunchResult {
         if (wifi.ssid.isBlank()) {
@@ -162,7 +164,7 @@ object IntentLauncher {
         val isSupportedBySuggestion = auth == "WPA" || auth == "WPA2" || auth == "WPA3" ||
             auth == "SAE" || auth == "NOPASS"
 
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && isSupportedBySuggestion) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R && isSupportedBySuggestion) {
             try {
                 val builder = WifiNetworkSuggestion.Builder()
                     .setSsid(wifi.ssid)
@@ -178,14 +180,18 @@ object IntentLauncher {
                     "NOPASS" -> Unit
                 }
 
-                val wifiManager = context.applicationContext
-                    .getSystemService(Context.WIFI_SERVICE) as? WifiManager
-                val status = wifiManager?.addNetworkSuggestions(listOf(builder.build()))
-                if (status == WifiManager.STATUS_NETWORK_SUGGESTIONS_SUCCESS) {
+                val bundle = Bundle().apply {
+                    putParcelableArrayList(
+                        Settings.EXTRA_WIFI_NETWORK_LIST,
+                        arrayListOf(builder.build())
+                    )
+                }
+                val addIntent = Intent(Settings.ACTION_WIFI_ADD_NETWORKS).apply {
+                    putExtras(bundle)
+                }
+                if (startActivitySafely(context, addIntent, "") is LaunchResult.Launched) {
                     return LaunchResult.Launched
                 }
-            } catch (_: SecurityException) {
-                // Expected when CHANGE_WIFI_STATE is intentionally not declared.
             } catch (_: IllegalArgumentException) {
                 // Invalid SSID/passphrase constraints for WifiNetworkSuggestion.
             }
