@@ -1,0 +1,61 @@
+name: Build Windows (Sanket)
+
+on:
+  push:
+    paths:
+      - 'windows/**'
+  pull_request:
+    paths:
+      - 'windows/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: windows-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  qa-and-publish:
+    name: QA Gate & Publish Windows EXE
+    runs-on: windows-latest
+    timeout-minutes: 25
+
+    defaults:
+      run:
+        working-directory: ./windows
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up .NET 8 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      # ================================================================
+      # MANDATORY PRE-BUILD QA GATE
+      # Publish step below will NOT execute unless all tests pass.
+      # ================================================================
+      - name: QA Gate 1 — Restore dependencies
+        run: dotnet restore
+
+      - name: QA Gate 2 — Run xUnit test suite
+        run: dotnet test --configuration Release --no-restore --verbosity normal
+
+      # ================================================================
+      # PUBLISH STEP (executed ONLY after QA gate succeeds)
+      # ================================================================
+      - name: Publish self-contained single-file EXE
+        run: dotnet publish SanketQR/SanketQR.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o ./publish
+
+      - name: Upload Windows EXE artifact
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: SanketQR-Windows-EXE
+          path: windows/publish/SanketQR.exe
+          if-no-files-found: error
+          retention-days: 30

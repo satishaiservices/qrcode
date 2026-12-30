@@ -1,0 +1,45 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+
+    <!-- Assembly Metadata & Antivirus-Friendly Hygiene (no packers/obfuscators) -->
+    <RootNamespace>SanketQR</RootNamespace>
+    <AssemblyName>SanketQR</AssemblyName>
+    <AssemblyTitle>Sanket</AssemblyTitle>
+    <Product>Sanket QR &amp; Barcode Studio</Product>
+    <Company>Satish Yadav — satishyadav.in</Company>
+    <Authors>Satish Yadav</Authors>
+    <Copyright>Copyright © 2026 Satish Yadav</Copyright>
+    <Description>100% Offline QR Code &amp; Barcode Generator and Scanner</Description>
+    <Version>1.0.0.0</Version>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <FileVersion>1.0.0.0</FileVersion>
+    <NeutralLanguage>en-US</NeutralLanguage>
+
+    <ApplicationIcon>Assets\sanket.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\sanket.ico" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- 100% Offline QR & 1D Barcode Encoding / Decoding -->
+    <PackageReference Include="ZXing.Net" Version="0.16.11" />
+    <PackageReference Include="ZXing.Net.Bindings.Windows.Compatibility" Version="0.16.14" />
+
+    <!-- Local Parameterized SQLite History Database -->
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="8.0.11" />
+
+    <!-- Lightweight DirectShow/UVC Webcam Capture (zero heavy native OpenCV DLLs) -->
+    <PackageReference Include="FlashCap" Version="1.11.0" />
+  </ItemGroup>
+
+</Project>

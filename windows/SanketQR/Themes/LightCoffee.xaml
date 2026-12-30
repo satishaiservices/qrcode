@@ -1,0 +1,31 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- Light Coffee (Primary Day Theme) -->
+    <Color x:Key="BgColor">#F8F3ED</Color>
+    <Color x:Key="SurfaceColor">#EFE6DA</Color>
+    <Color x:Key="SurfaceAltColor">#E7DCD0</Color>
+    <Color x:Key="PrimaryColor">#6F4E37</Color>
+    <Color x:Key="OnPrimaryColor">#FFFFFF</Color>
+    <Color x:Key="PrimaryContainerColor">#E5CFC0</Color>
+    <Color x:Key="OnPrimaryContainerColor">#2D1B10</Color>
+    <Color x:Key="OnSurfaceColor">#2C1E16</Color>
+    <Color x:Key="OnSurfaceMutedColor">#5F4C40</Color>
+    <Color x:Key="BorderColor">#DFD2C3</Color>
+    <Color x:Key="ErrorColor">#B3261E</Color>
+    <Color x:Key="ErrorContainerColor">#F9DEDC</Color>
+    <Color x:Key="OnErrorContainerColor">#410E0B</Color>
+
+    <SolidColorBrush x:Key="BgBrush" Color="{StaticResource BgColor}" />
+    <SolidColorBrush x:Key="SurfaceBrush" Color="{StaticResource SurfaceColor}" />
+    <SolidColorBrush x:Key="SurfaceAltBrush" Color="{StaticResource SurfaceAltColor}" />
+    <SolidColorBrush x:Key="PrimaryBrush" Color="{StaticResource PrimaryColor}" />
+    <SolidColorBrush x:Key="OnPrimaryBrush" Color="{StaticResource OnPrimaryColor}" />
+    <SolidColorBrush x:Key="PrimaryContainerBrush" Color="{StaticResource PrimaryContainerColor}" />
+    <SolidColorBrush x:Key="OnPrimaryContainerBrush" Color="{StaticResource OnPrimaryContainerColor}" />
+    <SolidColorBrush x:Key="OnSurfaceBrush" Color="{StaticResource OnSurfaceColor}" />
+    <SolidColorBrush x:Key="OnSurfaceMutedBrush" Color="{StaticResource OnSurfaceMutedColor}" />
+    <SolidColorBrush x:Key="BorderBrushToken" Color="{StaticResource BorderColor}" />
+    <SolidColorBrush x:Key="ErrorBrush" Color="{StaticResource ErrorColor}" />
+    <SolidColorBrush x:Key="ErrorContainerBrush" Color="{StaticResource ErrorContainerColor}" />
+    <SolidColorBrush x:Key="OnErrorContainerBrush" Color="{StaticResource OnErrorContainerColor}" />
+</ResourceDictionary>
