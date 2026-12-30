@@ -1,4 +1,4 @@
-package in.satishyadav.sanket.core
+package `in`.satishyadav.sanket.core
 
 import android.content.ContentValues
 import android.content.Context

@@ -1,4 +1,4 @@
-package in.satishyadav.sanket.ui.components
+package `in`.satishyadav.sanket.ui.components
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
@@ -42,8 +42,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
-import in.satishyadav.sanket.util.IntentLauncher
-import in.satishyadav.sanket.util.ParsedPayload
+import `in`.satishyadav.sanket.util.IntentLauncher
+import `in`.satishyadav.sanket.util.ParsedPayload
 
 private const val DEVELOPER_WEBSITE = "https://www.satishyadav.in"
 private const val DEVELOPER_EMAIL = "hello@satishyadav.in"

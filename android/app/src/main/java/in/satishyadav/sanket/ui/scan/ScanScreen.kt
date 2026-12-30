@@ -1,4 +1,4 @@
-package in.satishyadav.sanket.ui.scan
+package `in`.satishyadav.sanket.ui.scan
 
 import android.Manifest
 import android.content.pm.PackageManager
@@ -73,9 +73,9 @@ import androidx.core.content.ContextCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
-import in.satishyadav.sanket.data.preferences.UserPreferences
-import in.satishyadav.sanket.ui.components.SanketTopBar
-import in.satishyadav.sanket.util.IntentLauncher
+import `in`.satishyadav.sanket.data.preferences.UserPreferences
+import `in`.satishyadav.sanket.ui.components.SanketTopBar
+import `in`.satishyadav.sanket.util.IntentLauncher
 import java.util.concurrent.Executors
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch

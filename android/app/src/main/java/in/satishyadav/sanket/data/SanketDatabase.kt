@@ -1,4 +1,4 @@
-package in.satishyadav.sanket.data
+package `in`.satishyadav.sanket.data
 
 import android.content.Context
 import androidx.room.Database

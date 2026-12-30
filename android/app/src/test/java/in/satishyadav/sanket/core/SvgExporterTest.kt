@@ -1,6 +1,6 @@
-package in.satishyadav.sanket.core
+package `in`.satishyadav.sanket.core
 
-import in.satishyadav.sanket.util.BarcodeValidator.BarcodeFormat
+import `in`.satishyadav.sanket.util.BarcodeValidator.BarcodeFormat
 import java.io.StringReader
 import javax.xml.parsers.DocumentBuilderFactory
 import org.junit.Assert.assertEquals

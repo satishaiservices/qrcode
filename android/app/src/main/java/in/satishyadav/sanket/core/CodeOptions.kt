@@ -1,7 +1,7 @@
-package in.satishyadav.sanket.core
+package `in`.satishyadav.sanket.core
 
 import com.google.zxing.qrcode.decoder.ErrorCorrectionLevel
-import in.satishyadav.sanket.util.BarcodeValidator
+import `in`.satishyadav.sanket.util.BarcodeValidator
 
 /**
  * Supported QR error correction levels (default [M]).

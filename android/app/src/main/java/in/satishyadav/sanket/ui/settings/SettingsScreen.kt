@@ -1,4 +1,4 @@
-package in.satishyadav.sanket.ui.settings
+package `in`.satishyadav.sanket.ui.settings
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -49,10 +49,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import in.satishyadav.sanket.data.preferences.UserPreferences
-import in.satishyadav.sanket.ui.components.SanketTopBar
-import in.satishyadav.sanket.ui.theme.AppThemePalette
-import in.satishyadav.sanket.ui.theme.ThemeMode
+import `in`.satishyadav.sanket.data.preferences.UserPreferences
+import `in`.satishyadav.sanket.ui.components.SanketTopBar
+import `in`.satishyadav.sanket.ui.theme.AppThemePalette
+import `in`.satishyadav.sanket.ui.theme.ThemeMode
 import kotlinx.coroutines.launch
 
 /**

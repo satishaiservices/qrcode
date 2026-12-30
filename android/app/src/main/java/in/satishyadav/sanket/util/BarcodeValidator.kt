@@ -1,6 +1,6 @@
-package in.satishyadav.sanket.util
+package `in`.satishyadav.sanket.util
 
-import in.satishyadav.sanket.data.HistoryEntry
+import `in`.satishyadav.sanket.data.HistoryEntry
 
 /**
  * Pure-Kotlin 1D barcode validator and GS1 check-digit calculator.

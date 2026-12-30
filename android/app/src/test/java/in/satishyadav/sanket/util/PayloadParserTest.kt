@@ -1,6 +1,6 @@
-package in.satishyadav.sanket.util
+package `in`.satishyadav.sanket.util
 
-import in.satishyadav.sanket.data.HistoryEntry
+import `in`.satishyadav.sanket.data.HistoryEntry
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue

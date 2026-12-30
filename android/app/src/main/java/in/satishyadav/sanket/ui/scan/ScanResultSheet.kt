@@ -1,4 +1,4 @@
-package in.satishyadav.sanket.ui.scan
+package `in`.satishyadav.sanket.ui.scan
 
 import android.content.Intent
 import androidx.compose.foundation.BorderStroke
@@ -53,10 +53,10 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import in.satishyadav.sanket.util.BarcodeValidator
-import in.satishyadav.sanket.util.IntentLauncher
-import in.satishyadav.sanket.util.ParsedPayload
-import in.satishyadav.sanket.util.SecuritySanitizer
+import `in`.satishyadav.sanket.util.BarcodeValidator
+import `in`.satishyadav.sanket.util.IntentLauncher
+import `in`.satishyadav.sanket.util.ParsedPayload
+import `in`.satishyadav.sanket.util.SecuritySanitizer
 
 /**
  * Preview bottom sheet shown after every scan (live camera or gallery).

@@ -1,4 +1,4 @@
-package in.satishyadav.sanket.ui.theme
+package `in`.satishyadav.sanket.ui.theme
 
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme

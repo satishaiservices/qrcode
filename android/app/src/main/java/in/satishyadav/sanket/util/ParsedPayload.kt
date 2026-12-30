@@ -1,6 +1,6 @@
-package in.satishyadav.sanket.util
+package `in`.satishyadav.sanket.util
 
-import in.satishyadav.sanket.data.HistoryEntry
+import `in`.satishyadav.sanket.data.HistoryEntry
 
 /**
  * Strongly typed representation of any parsed QR or 1D barcode payload.

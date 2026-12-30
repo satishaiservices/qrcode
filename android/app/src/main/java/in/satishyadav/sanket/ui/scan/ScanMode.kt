@@ -1,10 +1,10 @@
-package in.satishyadav.sanket.ui.scan
+package `in`.satishyadav.sanket.ui.scan
 
 import com.google.mlkit.vision.barcode.BarcodeScannerOptions
 import com.google.mlkit.vision.barcode.common.Barcode
-import in.satishyadav.sanket.data.HistoryEntry
-import in.satishyadav.sanket.util.ParsedPayload
-import in.satishyadav.sanket.util.PayloadParser
+import `in`.satishyadav.sanket.data.HistoryEntry
+import `in`.satishyadav.sanket.util.ParsedPayload
+import `in`.satishyadav.sanket.util.PayloadParser
 
 /**
  * Scanner mode controlled by the bottom `[ QR | Barcode ]` toggle.

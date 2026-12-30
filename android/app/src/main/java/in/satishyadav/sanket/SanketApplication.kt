@@ -1,8 +1,8 @@
-package in.satishyadav.sanket
+package `in`.satishyadav.sanket
 
 import android.app.Application
-import in.satishyadav.sanket.data.SanketDatabase
-import in.satishyadav.sanket.data.preferences.UserPreferencesManager
+import `in`.satishyadav.sanket.data.SanketDatabase
+import `in`.satishyadav.sanket.data.preferences.UserPreferencesManager
 
 class SanketApplication : Application() {
     lateinit var preferencesManager: UserPreferencesManager

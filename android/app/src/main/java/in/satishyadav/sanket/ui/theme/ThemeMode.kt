@@ -1,4 +1,4 @@
-package in.satishyadav.sanket.ui.theme
+package `in`.satishyadav.sanket.ui.theme
 
 /**
  * Three-state theme mode controlled by the Sun / Moon / Auto ("A") toggle.

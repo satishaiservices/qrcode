@@ -1,7 +1,7 @@
-package in.satishyadav.sanket.data.preferences
+package `in`.satishyadav.sanket.data.preferences
 
-import in.satishyadav.sanket.ui.theme.AppThemePalette
-import in.satishyadav.sanket.ui.theme.ThemeMode
+import `in`.satishyadav.sanket.ui.theme.AppThemePalette
+import `in`.satishyadav.sanket.ui.theme.ThemeMode
 
 /**
  * Immutable snapshot of Sanket's offline user preferences persisted via DataStore.

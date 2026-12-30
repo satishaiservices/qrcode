@@ -1,4 +1,4 @@
-package in.satishyadav.sanket.util
+package `in`.satishyadav.sanket.util
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse

@@ -1,4 +1,4 @@
-package in.satishyadav.sanket.ui.scan
+package `in`.satishyadav.sanket.ui.scan
 
 import android.content.Context
 import android.net.Uri

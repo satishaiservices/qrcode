@@ -1,4 +1,4 @@
-package in.satishyadav.sanket
+package `in`.satishyadav.sanket
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -14,14 +14,14 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
-import in.satishyadav.sanket.data.preferences.UserPreferences
-import in.satishyadav.sanket.ui.components.AboutDialog
-import in.satishyadav.sanket.ui.components.nextMode
-import in.satishyadav.sanket.ui.generate.GenerateScreen
-import in.satishyadav.sanket.ui.history.HistoryScreen
-import in.satishyadav.sanket.ui.scan.ScanScreen
-import in.satishyadav.sanket.ui.settings.SettingsScreen
-import in.satishyadav.sanket.ui.theme.SanketTheme
+import `in`.satishyadav.sanket.data.preferences.UserPreferences
+import `in`.satishyadav.sanket.ui.components.AboutDialog
+import `in`.satishyadav.sanket.ui.components.nextMode
+import `in`.satishyadav.sanket.ui.generate.GenerateScreen
+import `in`.satishyadav.sanket.ui.history.HistoryScreen
+import `in`.satishyadav.sanket.ui.scan.ScanScreen
+import `in`.satishyadav.sanket.ui.settings.SettingsScreen
+import `in`.satishyadav.sanket.ui.theme.SanketTheme
 import kotlinx.coroutines.launch
 
 object SanketRoutes {

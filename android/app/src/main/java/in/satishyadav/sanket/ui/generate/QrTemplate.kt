@@ -1,6 +1,6 @@
-package in.satishyadav.sanket.ui.generate
+package `in`.satishyadav.sanket.ui.generate
 
-import in.satishyadav.sanket.data.HistoryEntry
+import `in`.satishyadav.sanket.data.HistoryEntry
 import java.net.URLEncoder
 import java.nio.charset.StandardCharsets
 

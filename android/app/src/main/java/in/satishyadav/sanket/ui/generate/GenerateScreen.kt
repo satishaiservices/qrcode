@@ -1,4 +1,4 @@
-package in.satishyadav.sanket.ui.generate
+package `in`.satishyadav.sanket.ui.generate
 
 import android.graphics.Bitmap
 import androidx.compose.foundation.BorderStroke
@@ -73,18 +73,18 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
-import in.satishyadav.sanket.core.BarcodeOptions
-import in.satishyadav.sanket.core.CodeGenerator
-import in.satishyadav.sanket.core.ExportFormat
-import in.satishyadav.sanket.core.MediaExporter
-import in.satishyadav.sanket.core.QrErrorCorrection
-import in.satishyadav.sanket.core.QrOptions
-import in.satishyadav.sanket.core.SvgExporter
-import in.satishyadav.sanket.data.HistoryEntry
-import in.satishyadav.sanket.ui.components.SanketTopBar
-import in.satishyadav.sanket.ui.theme.ThemeMode
-import in.satishyadav.sanket.util.BarcodeValidator
-import in.satishyadav.sanket.util.BarcodeValidator.BarcodeFormat
+import `in`.satishyadav.sanket.core.BarcodeOptions
+import `in`.satishyadav.sanket.core.CodeGenerator
+import `in`.satishyadav.sanket.core.ExportFormat
+import `in`.satishyadav.sanket.core.MediaExporter
+import `in`.satishyadav.sanket.core.QrErrorCorrection
+import `in`.satishyadav.sanket.core.QrOptions
+import `in`.satishyadav.sanket.core.SvgExporter
+import `in`.satishyadav.sanket.data.HistoryEntry
+import `in`.satishyadav.sanket.ui.components.SanketTopBar
+import `in`.satishyadav.sanket.ui.theme.ThemeMode
+import `in`.satishyadav.sanket.util.BarcodeValidator
+import `in`.satishyadav.sanket.util.BarcodeValidator.BarcodeFormat
 import kotlin.math.roundToInt
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch

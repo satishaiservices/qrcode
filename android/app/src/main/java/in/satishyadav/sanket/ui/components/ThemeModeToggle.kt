@@ -1,4 +1,4 @@
-package in.satishyadav.sanket.ui.components
+package `in`.satishyadav.sanket.ui.components
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.BorderStroke
@@ -30,8 +30,8 @@ import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import in.satishyadav.sanket.R
-import in.satishyadav.sanket.ui.theme.ThemeMode
+import `in`.satishyadav.sanket.R
+import `in`.satishyadav.sanket.ui.theme.ThemeMode
 
 /**
  * Three-state Sun / Moon / Auto ("A") segmented toggle.

@@ -1,4 +1,4 @@
-package in.satishyadav.sanket.ui.generate
+package `in`.satishyadav.sanket.ui.generate
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background

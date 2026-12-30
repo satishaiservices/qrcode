@@ -1,4 +1,4 @@
-package in.satishyadav.sanket.data
+package `in`.satishyadav.sanket.data
 
 import androidx.room.Entity
 import androidx.room.Index
