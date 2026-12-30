@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Base theme used only briefly before Compose renders; colors align with Light Coffee -->
+    <style name="Theme.Sanket" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">#F8F3ED</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+</resources>

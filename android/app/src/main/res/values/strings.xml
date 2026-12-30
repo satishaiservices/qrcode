@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Sanket</string>
+    <string name="app_tagline">Offline QR &amp; Barcode Scanner &amp; Generator</string>
+
+    <!-- Theme modes -->
+    <string name="theme_mode_day">Day</string>
+    <string name="theme_mode_night">Night</string>
+    <string name="theme_mode_auto">Auto</string>
+    <string name="theme_mode_auto_short">A</string>
+
+    <!-- Theme palettes -->
+    <string name="palette_coffee">Coffee</string>
+    <string name="palette_slate_blue">Slate Blue</string>
+    <string name="palette_forest_sage">Forest Sage</string>
+    <string name="palette_classic_gray">Classic Gray</string>
+
+    <!-- Content descriptions -->
+    <string name="cd_theme_mode_day">Switch to Day theme</string>
+    <string name="cd_theme_mode_night">Switch to Night theme</string>
+    <string name="cd_theme_mode_auto">Switch to Auto theme (6 AM day, 6 PM night)</string>
+</resources>

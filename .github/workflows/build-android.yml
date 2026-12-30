@@ -1,0 +1,120 @@
+name: Build Android (Sanket)
+
+on:
+  push:
+    paths:
+      - 'android/**'
+  pull_request:
+    paths:
+      - 'android/**'
+  workflow_dispatch:
+    inputs:
+      build_release:
+        description: 'Also run release APK build (requires R8/ProGuard verification)'
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  qa-and-build:
+    name: QA Gate & Build Debug APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    defaults:
+      run:
+        working-directory: ./android
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Set up Gradle with caching
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.13'
+          gradle-home-cache-cleanup: true
+
+      - name: Ensure Android SDK 36 is installed
+        run: |
+          SDK_ROOT="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
+          if [ -z "$SDK_ROOT" ]; then
+            echo "ERROR: ANDROID_HOME / ANDROID_SDK_ROOT is not set on runner."
+            exit 1
+          fi
+          yes | "$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+          if [ ! -d "$SDK_ROOT/platforms/android-36" ] || [ ! -d "$SDK_ROOT/build-tools/36.0.0" ]; then
+            "$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;36.0.0"
+          fi
+
+      - name: Ensure Gradle wrapper is executable
+        run: |
+          if [ ! -f "./gradlew" ]; then
+            echo "gradlew not found — generating Gradle 8.13 wrapper..."
+            gradle wrapper --gradle-version 8.13
+          fi
+          chmod +x ./gradlew
+
+      # ================================================================
+      # MANDATORY PRE-BUILD QA GATE
+      # APK build steps below will NOT execute unless both checks pass.
+      # ================================================================
+      - name: QA Gate 1 — Run unit tests
+        run: ./gradlew testDebugUnitTest --stacktrace
+
+      - name: QA Gate 2 — Run Android lint
+        run: ./gradlew lintDebug --stacktrace
+
+      # ================================================================
+      # BUILD STEPS (executed ONLY after QA gate succeeds)
+      # ================================================================
+      - name: Build Debug APK
+        run: ./gradlew assembleDebug --stacktrace
+
+      - name: Build Release APK (optional)
+        if: ${{ inputs.build_release == true }}
+        run: ./gradlew assembleRelease --stacktrace
+
+      - name: Upload Debug APK artifact
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: SanketQR-Android-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Upload Release APK artifact (optional)
+        if: ${{ success() && inputs.build_release == true }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: SanketQR-Android-Release-Unsigned-APK
+          path: android/app/build/outputs/apk/release/*.apk
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Upload test and lint reports on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: SanketQR-QA-Reports
+          path: |
+            android/app/build/reports/tests/testDebugUnitTest/
+            android/app/build/test-results/testDebugUnitTest/
+            android/app/build/reports/lint-results-debug.html
+            android/app/build/reports/lint-results-debug.xml
+          if-no-files-found: ignore
+          retention-days: 14

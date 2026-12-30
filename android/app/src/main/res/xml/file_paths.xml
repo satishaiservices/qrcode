@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <!-- Strictly scoped share cache directory for FileProvider exports -->
+    <cache-path
+        name="shared_codes"
+        path="shared_codes/" />
+</paths>

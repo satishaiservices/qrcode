@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Disallow cloud backup and device-to-device transfer for strict offline privacy -->
+<data-extraction-rules xmlns:tools="http://schemas.android.com/tools">
+    <cloud-backup>
+        <exclude domain="root" path="." tools:ignore="FullBackupContent" />
+        <exclude domain="file" path="." tools:ignore="FullBackupContent" />
+        <exclude domain="database" path="." tools:ignore="FullBackupContent" />
+        <exclude domain="sharedpref" path="." tools:ignore="FullBackupContent" />
+        <exclude domain="external" path="." tools:ignore="FullBackupContent" />
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="root" path="." tools:ignore="FullBackupContent" />
+        <exclude domain="file" path="." tools:ignore="FullBackupContent" />
+        <exclude domain="database" path="." tools:ignore="FullBackupContent" />
+        <exclude domain="sharedpref" path="." tools:ignore="FullBackupContent" />
+        <exclude domain="external" path="." tools:ignore="FullBackupContent" />
+    </device-transfer>
+</data-extraction-rules>
