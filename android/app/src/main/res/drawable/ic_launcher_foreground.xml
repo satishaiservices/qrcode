@@ -4,32 +4,70 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- Sanket QR viewfinder emblem centered inside adaptive icon safe zone -->
+
+    <!--
+        All key artwork stays strictly within [26..82] (central 56dp inside the 66dp
+        adaptive icon safe zone) so circle, squircle, and rounded-square masks never clip.
+        Palette: Warm Cream (#F8F3ED) on Deep Roasted Coffee (#6F4E37).
+    -->
+
+    <!-- Rounded viewfinder corner brackets -->
     <path
-        android:pathData="M34,44 L34,37 Q34,34 37,34 L44,34"
+        android:pathData="M28,40 L28,33 Q28,28 33,28 L40,28"
         android:strokeColor="#F8F3ED"
         android:strokeLineCap="round"
         android:strokeLineJoin="round"
-        android:strokeWidth="5" />
+        android:strokeWidth="4.2" />
     <path
-        android:pathData="M64,34 L71,34 Q74,34 74,37 L74,44"
+        android:pathData="M68,28 L75,28 Q80,28 80,33 L80,40"
         android:strokeColor="#F8F3ED"
         android:strokeLineCap="round"
         android:strokeLineJoin="round"
-        android:strokeWidth="5" />
+        android:strokeWidth="4.2" />
     <path
-        android:pathData="M34,64 L34,71 Q34,74 37,74 L44,74"
+        android:pathData="M28,68 L28,75 Q28,80 33,80 L40,80"
         android:strokeColor="#F8F3ED"
         android:strokeLineCap="round"
         android:strokeLineJoin="round"
-        android:strokeWidth="5" />
+        android:strokeWidth="4.2" />
     <path
-        android:pathData="M64,74 L71,74 Q74,74 74,71 L74,64"
+        android:pathData="M68,80 L75,80 Q80,80 80,75 L80,68"
         android:strokeColor="#F8F3ED"
         android:strokeLineCap="round"
         android:strokeLineJoin="round"
-        android:strokeWidth="5" />
+        android:strokeWidth="4.2" />
+
+    <!-- Miniature QR finder square: Top-Left (exact 4dp border, 4dp center dot) -->
     <path
         android:fillColor="#F8F3ED"
-        android:pathData="M54,48 A6,6 0 1,0 54,60 A6,6 0 1,0 54,48 Z" />
+        android:fillType="evenOdd"
+        android:pathData="M37.5,35 H48.5 Q51,35 51,37.5 V48.5 Q51,51 48.5,51 H37.5 Q35,51 35,48.5 V37.5 Q35,35 37.5,35 Z M39,39 V47 H47 V39 Z" />
+    <path
+        android:fillColor="#F8F3ED"
+        android:pathData="M41,41 H45 V45 H41 Z" />
+
+    <!-- Miniature QR finder square: Top-Right (exact 4dp border, 4dp center dot) -->
+    <path
+        android:fillColor="#F8F3ED"
+        android:fillType="evenOdd"
+        android:pathData="M59.5,35 H70.5 Q73,35 73,37.5 V48.5 Q73,51 70.5,51 H59.5 Q57,51 57,48.5 V37.5 Q57,35 59.5,35 Z M61,39 V47 H69 V39 Z" />
+    <path
+        android:fillColor="#F8F3ED"
+        android:pathData="M63,41 H67 V45 H63 Z" />
+
+    <!-- QR data module dots separating QR matrix and barcode section -->
+    <path
+        android:fillColor="#F8F3ED"
+        android:pathData="M35,54.5 H39.5 V59 H35 Z M42.5,54.5 H46.5 V59 H42.5 Z M49.5,54.5 H53.5 V59 H49.5 Z M56.5,54.5 H61 V59 H56.5 Z M64,54.5 H68 V59 H64 Z M70.5,54.5 H73 V59 H70.5 Z" />
+
+    <!-- Subtle warm separator bar -->
+    <path
+        android:fillColor="#E5CFC0"
+        android:pathData="M35,61.5 H73 V62.8 H35 Z" />
+
+    <!-- Crisp miniature 1D barcode lines along bottom edge -->
+    <path
+        android:fillColor="#F8F3ED"
+        android:pathData="M35,65 H37.8 V73 H35 Z M40,65 H41.5 V73 H40 Z M43.6,65 H47 V73 H43.6 Z M49.2,65 H50.8 V73 H49.2 Z M52.8,65 H54.8 V73 H52.8 Z M57,65 H60.6 V73 H57 Z M62.8,65 H64.2 V73 H62.8 Z M66.2,65 H68.6 V73 H66.2 Z M70.6,65 H73 V73 H70.6 Z" />
+
 </vector>

@@ -1,5 +1,8 @@
 package `in`.satishyadav.sanket.ui.components
 
+import android.content.Intent
+import android.net.Uri
+import android.widget.Toast
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -7,6 +10,8 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -19,6 +24,8 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.Chat
+import androidx.compose.material.icons.rounded.Call
 import androidx.compose.material.icons.rounded.Email
 import androidx.compose.material.icons.rounded.Language
 import androidx.compose.material.icons.rounded.Link
@@ -32,7 +39,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
@@ -48,10 +57,15 @@ import `in`.satishyadav.sanket.util.ParsedPayload
 private const val DEVELOPER_WEBSITE = "https://www.satishyadav.in"
 private const val DEVELOPER_EMAIL = "hello@satishyadav.in"
 private const val DEVELOPER_LINKEDIN = "https://www.linkedin.com/in/satish-yadav-69133317a/"
+private const val DEVELOPER_PHONE_DISPLAY = "+91-973-833-0729"
+private const val DEVELOPER_PHONE_URI = "tel:+919738330729"
+private const val DEVELOPER_WHATSAPP_NUMBER = "+919738330729"
+private const val DEVELOPER_WHATSAPP_URL = "https://wa.me/919738330729"
 
 /**
  * About dialog displaying Sanket branding, offline-privacy badge, and developer profile card.
  */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun AboutDialog(
     onDismiss: () -> Unit,
@@ -155,36 +169,86 @@ fun AboutDialog(
 
                         Spacer(modifier = Modifier.height(2.dp))
 
-                        AboutLinkPill(
-                            icon = Icons.Rounded.Language,
-                            label = "Website",
-                            value = "www.satishyadav.in",
-                            onClick = { IntentLauncher.openUrl(context, DEVELOPER_WEBSITE) }
-                        )
-                        AboutLinkPill(
-                            icon = Icons.Rounded.Email,
-                            label = "Email",
-                            value = DEVELOPER_EMAIL,
-                            onClick = {
-                                IntentLauncher.sendEmail(
-                                    context,
-                                    ParsedPayload.Email(
-                                        raw = "mailto:$DEVELOPER_EMAIL",
-                                        recipients = listOf(DEVELOPER_EMAIL),
-                                        cc = emptyList(),
-                                        bcc = emptyList(),
-                                        subject = "Sanket App Feedback",
-                                        body = null
+                        // Responsive FlowRow so all 5 pills wrap cleanly without clipping on narrow screens.
+                        FlowRow(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            AboutLinkPill(
+                                icon = Icons.Rounded.Language,
+                                label = "Website",
+                                onClick = {
+                                    val result = IntentLauncher.openUrl(context, DEVELOPER_WEBSITE)
+                                    if (result is IntentLauncher.LaunchResult.Failed) {
+                                        IntentLauncher.copyToClipboard(context, "Website", DEVELOPER_WEBSITE)
+                                        Toast.makeText(context, "Website URL copied", Toast.LENGTH_SHORT).show()
+                                    }
+                                }
+                            )
+                            AboutLinkPill(
+                                icon = Icons.Rounded.Email,
+                                label = "Email",
+                                onClick = {
+                                    val result = IntentLauncher.sendEmail(
+                                        context,
+                                        ParsedPayload.Email(
+                                            raw = "mailto:$DEVELOPER_EMAIL",
+                                            recipients = listOf(DEVELOPER_EMAIL),
+                                            cc = emptyList(),
+                                            bcc = emptyList(),
+                                            subject = "Sanket App Feedback",
+                                            body = null
+                                        )
                                     )
-                                )
-                            }
-                        )
-                        AboutLinkPill(
-                            icon = Icons.Rounded.Link,
-                            label = "LinkedIn",
-                            value = "satish-yadav",
-                            onClick = { IntentLauncher.openUrl(context, DEVELOPER_LINKEDIN) }
-                        )
+                                    if (result is IntentLauncher.LaunchResult.Failed) {
+                                        IntentLauncher.copyToClipboard(context, "Email", DEVELOPER_EMAIL)
+                                        Toast.makeText(context, "Email address copied", Toast.LENGTH_SHORT).show()
+                                    }
+                                }
+                            )
+                            AboutLinkPill(
+                                icon = Icons.Rounded.Link,
+                                label = "LinkedIn",
+                                onClick = {
+                                    val result = IntentLauncher.openUrl(context, DEVELOPER_LINKEDIN)
+                                    if (result is IntentLauncher.LaunchResult.Failed) {
+                                        IntentLauncher.copyToClipboard(context, "LinkedIn", DEVELOPER_LINKEDIN)
+                                        Toast.makeText(context, "LinkedIn URL copied", Toast.LENGTH_SHORT).show()
+                                    }
+                                }
+                            )
+                            AboutLinkPill(
+                                icon = Icons.Rounded.Call,
+                                label = DEVELOPER_PHONE_DISPLAY,
+                                onClick = {
+                                    val dialIntent = Intent(Intent.ACTION_DIAL, Uri.parse(DEVELOPER_PHONE_URI))
+                                    try {
+                                        context.startActivity(dialIntent)
+                                    } catch (_: Exception) {
+                                        IntentLauncher.copyToClipboard(context, "Phone", DEVELOPER_PHONE_DISPLAY)
+                                        Toast.makeText(context, "Phone number copied", Toast.LENGTH_SHORT).show()
+                                    }
+                                }
+                            )
+                            AboutLinkPill(
+                                icon = Icons.AutoMirrored.Rounded.Chat,
+                                label = "WhatsApp",
+                                onClick = {
+                                    val whatsappIntent = Intent(Intent.ACTION_VIEW, Uri.parse(DEVELOPER_WHATSAPP_URL))
+                                    try {
+                                        context.startActivity(whatsappIntent)
+                                    } catch (_: Exception) {
+                                        IntentLauncher.copyToClipboard(context, "WhatsApp", DEVELOPER_WHATSAPP_NUMBER)
+                                        Toast.makeText(
+                                            context,
+                                            "WhatsApp unavailable — number copied",
+                                            Toast.LENGTH_SHORT
+                                        ).show()
+                                    }
+                                }
+                            )
+                        }
                     }
                 }
 
@@ -214,31 +278,43 @@ private fun SanketEmblem() {
             .background(primary),
         contentAlignment = Alignment.Center
     ) {
-        Canvas(modifier = Modifier.size(34.dp)) {
-            val stroke = 3.5.dp.toPx()
-            val corner = 9.dp.toPx()
+        Canvas(modifier = Modifier.size(36.dp)) {
+            val stroke = 2.8.dp.toPx()
+            val corner = 8.dp.toPx()
             val w = size.width
             val h = size.height
 
-            // Top-left bracket
+            // Outer viewfinder corner brackets
             drawLine(onPrimary, Offset(0f, corner), Offset(0f, 0f), stroke, StrokeCap.Round)
             drawLine(onPrimary, Offset(0f, 0f), Offset(corner, 0f), stroke, StrokeCap.Round)
-            // Top-right bracket
             drawLine(onPrimary, Offset(w - corner, 0f), Offset(w, 0f), stroke, StrokeCap.Round)
             drawLine(onPrimary, Offset(w, 0f), Offset(w, corner), stroke, StrokeCap.Round)
-            // Bottom-left bracket
             drawLine(onPrimary, Offset(0f, h - corner), Offset(0f, h), stroke, StrokeCap.Round)
             drawLine(onPrimary, Offset(0f, h), Offset(corner, h), stroke, StrokeCap.Round)
-            // Bottom-right bracket
             drawLine(onPrimary, Offset(w - corner, h), Offset(w, h), stroke, StrokeCap.Round)
             drawLine(onPrimary, Offset(w, h), Offset(w, h - corner), stroke, StrokeCap.Round)
 
-            // Center signal dot
-            drawCircle(
-                color = onPrimary,
-                radius = 4.5.dp.toPx(),
-                center = Offset(w / 2f, h / 2f)
-            )
+            // Miniature QR squares (top-left & top-right) + tiny modules
+            val pad = 7.dp.toPx()
+            val boxSize = 8.5.dp.toPx()
+            val innerCorner = CornerRadius(2.dp.toPx(), 2.dp.toPx())
+            drawRoundRect(onPrimary, Offset(pad, pad), Size(boxSize, boxSize), innerCorner)
+            drawRoundRect(onPrimary, Offset(w - pad - boxSize, pad), Size(boxSize, boxSize), innerCorner)
+            drawRoundRect(onPrimary, Offset(pad, pad + boxSize + 3.dp.toPx()), Size(boxSize * 0.45f, boxSize * 0.45f), innerCorner)
+            drawRoundRect(onPrimary, Offset(w - pad - boxSize * 0.45f, pad + boxSize + 3.dp.toPx()), Size(boxSize * 0.45f, boxSize * 0.45f), innerCorner)
+
+            // Crisp miniature barcode lines along the bottom edge
+            val barTop = h - pad - 6.dp.toPx()
+            val barH = 6.dp.toPx()
+            val barXs = listOf(0f, 4f, 7f, 11f, 14f, 18f)
+            val barWs = listOf(2f, 1.5f, 2.5f, 1.5f, 2.5f, 2f)
+            for (i in barXs.indices) {
+                drawRect(
+                    color = onPrimary,
+                    topLeft = Offset(pad + barXs[i].dp.toPx(), barTop),
+                    size = Size(barWs[i].dp.toPx(), barH)
+                )
+            }
         }
     }
 }
@@ -247,43 +323,34 @@ private fun SanketEmblem() {
 private fun AboutLinkPill(
     icon: ImageVector,
     label: String,
-    value: String,
     onClick: () -> Unit
 ) {
     Surface(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clip(CircleShape)
-            .clickable(onClick = onClick),
         shape = CircleShape,
         color = MaterialTheme.colorScheme.surface,
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline)
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+        modifier = Modifier
+            .clip(CircleShape)
+            .clickable(onClick = onClick)
     ) {
         Row(
-            modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp),
+            modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Icon(
                 imageVector = icon,
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.size(18.dp)
+                modifier = Modifier.size(16.dp)
             )
-            Spacer(modifier = Modifier.width(10.dp))
+            Spacer(modifier = Modifier.width(6.dp))
             Text(
                 text = label,
-                style = MaterialTheme.typography.labelLarge,
-                color = MaterialTheme.colorScheme.onSurface
-            )
-            Spacer(modifier = Modifier.width(8.dp))
-            Text(
-                text = value,
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
+                color = MaterialTheme.colorScheme.onSurface,
                 maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.weight(1f),
-                textAlign = TextAlign.End
+                softWrap = false,
+                overflow = TextOverflow.Ellipsis
             )
         }
     }

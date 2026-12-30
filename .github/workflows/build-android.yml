@@ -8,12 +8,6 @@ on:
     paths:
       - 'android/**'
   workflow_dispatch:
-    inputs:
-      build_release:
-        description: 'Also run release APK build (requires R8/ProGuard verification)'
-        required: false
-        type: boolean
-        default: false
 
 permissions:
   contents: read
@@ -24,9 +18,9 @@ concurrency:
 
 jobs:
   qa-and-build:
-    name: QA Gate & Build Debug APK
+    name: QA Gate & Build Release APK
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 30
 
     defaults:
       run:
@@ -79,31 +73,45 @@ jobs:
         run: ./gradlew lintDebug --stacktrace
 
       # ================================================================
-      # BUILD STEPS (executed ONLY after QA gate succeeds)
+      # RELEASE SIGNING SETUP (uses secrets if configured; debug fallback)
       # ================================================================
-      - name: Build Debug APK
-        run: ./gradlew assembleDebug --stacktrace
+      - name: Prepare release signing keystore (optional)
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ] && [ -n "$KEYSTORE_PASSWORD" ] && [ -n "$KEY_ALIAS" ] && [ -n "$KEY_PASSWORD" ]; then
+            KEYSTORE_PATH="$RUNNER_TEMP/sanket-release.jks"
+            printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$KEYSTORE_PATH"
+            echo "KEYSTORE_FILE=$KEYSTORE_PATH" >> "$GITHUB_ENV"
+            echo "Configured release signing from GitHub Secrets."
+          else
+            echo "No release keystore secrets found — release APK will use debug signing fallback for sideload testing."
+          fi
 
-      - name: Build Release APK (optional)
-        if: ${{ inputs.build_release == true }}
+      # ================================================================
+      # BUILD STEP (executed ONLY after QA gate succeeds)
+      # ================================================================
+      - name: Build Release APK (R8 hardened)
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: ./gradlew assembleRelease --stacktrace
 
-      - name: Upload Debug APK artifact
+      - name: Clean up temporary release keystore
+        if: always()
+        run: rm -f "$RUNNER_TEMP/sanket-release.jks"
+
+      - name: Upload Release APK artifact
         if: success()
         uses: actions/upload-artifact@v4
         with:
-          name: SanketQR-Android-APK
-          path: android/app/build/outputs/apk/debug/app-debug.apk
-          if-no-files-found: error
-          retention-days: 30
-
-      - name: Upload Release APK artifact (optional)
-        if: ${{ success() && inputs.build_release == true }}
-        uses: actions/upload-artifact@v4
-        with:
-          name: SanketQR-Android-Release-Unsigned-APK
+          name: SanketQR-Android-Release-APK
           path: android/app/build/outputs/apk/release/*.apk
-          if-no-files-found: warn
+          if-no-files-found: error
           retention-days: 30
 
       - name: Upload test and lint reports on failure
