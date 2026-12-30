@@ -149,9 +149,9 @@ public partial class GenerateView : UserControl
                 Cursor = Cursors.Hand,
                 ToolTip = hex,
                 Background = new SolidColorBrush(Color.FromRgb(parsed.R, parsed.G, parsed.B)),
-                BorderBrush = (Brush)FindResource("BorderBrushToken"),
                 BorderThickness = new Thickness(1)
             };
+            btn.SetResourceReference(BorderBrushProperty, "BorderBrushToken");
             btn.Click += (_, _) =>
             {
                 _fgColorHex = hex;
@@ -363,9 +363,9 @@ public partial class GenerateView : UserControl
             ExportNoteText.Visibility = Visibility.Collapsed;
         }
 
-        PreviewSurfaceBorder.Background = EffectiveTransparent
-            ? (Brush)FindResource("CheckerboardBrush")
-            : (Brush)FindResource("BgBrush");
+        PreviewSurfaceBorder.SetResourceReference(
+            Border.BackgroundProperty,
+            EffectiveTransparent ? "CheckerboardBrush" : "BgBrush");
         UpdateLabels();
     }
 
@@ -452,7 +452,7 @@ public partial class GenerateView : UserControl
             var validation = BarcodeValidator.Validate(_barcodeFormat, raw);
             if (string.IsNullOrEmpty(raw))
             {
-                BarcodeValidationText.Foreground = (Brush)FindResource("OnSurfaceMutedBrush");
+                BarcodeValidationText.SetResourceReference(TextBlock.ForegroundProperty, "OnSurfaceMutedBrush");
                 BarcodeValidationText.Text = _barcodeFormat switch
                 {
                     BarcodeValidator.BarcodeType.Ean13 => "0 / 12 digits (13th check digit auto-calculated)",
@@ -468,13 +468,13 @@ public partial class GenerateView : UserControl
 
             if (!validation.IsValid)
             {
-                BarcodeValidationText.Foreground = (Brush)FindResource("ErrorBrush");
+                BarcodeValidationText.SetResourceReference(TextBlock.ForegroundProperty, "ErrorBrush");
                 BarcodeValidationText.Text = validation.ErrorMessage ?? "Invalid barcode value.";
                 ClearPreview(validation.ErrorMessage ?? "Invalid barcode value.");
                 return;
             }
 
-            BarcodeValidationText.Foreground = (Brush)FindResource("PrimaryBrush");
+            BarcodeValidationText.SetResourceReference(TextBlock.ForegroundProperty, "PrimaryBrush");
             BarcodeValidationText.Text = validation.CheckDigit.HasValue
                 ? $"Valid {_barcodeFormat.ToDisplayName()} • Check digit: {validation.CheckDigit} ({validation.NormalizedContent})"
                 : $"Valid {_barcodeFormat.ToDisplayName()} ({validation.NormalizedContent.Length} chars)";

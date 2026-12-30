@@ -38,7 +38,11 @@ public partial class MainWindow : Window
             NavGenerateRadio.IsChecked = true;
         };
 
-        _themeManager.ThemeChanged += (_, _) => UpdateThemeUi();
+        _themeManager.ThemeChanged += (_, _) =>
+        {
+            UpdateThemeUi();
+            _settingsView.SyncFromSettings();
+        };
         UpdateThemeUi();
 
         // Default launch screen: Generate
@@ -76,9 +80,7 @@ public partial class MainWindow : Window
 
     private void OnCycleThemeClick(object sender, RoutedEventArgs e)
     {
-        var nextMode = _settingsManager.Current.ThemeMode.NextMode();
-        _settingsManager.SetThemeMode(nextMode);
-        _themeManager.Apply(nextMode, _settingsManager.Current.ThemePalette);
+        _themeManager.CycleThemeMode();
     }
 
     private void OnAboutClick(object sender, RoutedEventArgs e)
@@ -106,13 +108,14 @@ public partial class MainWindow : Window
 
     private void UpdateThemeUi()
     {
-        var mode = _settingsManager.Current.ThemeMode;
+        var mode = _themeManager.CurrentMode;
+        var variant = _themeManager.CurrentPalette.GetVariantDisplayName(_themeManager.IsDarkActive);
         ThemeToggleGlyph.Text = mode switch
         {
             ThemeMode.Day => "☀",
             ThemeMode.Night => "☾",
             _ => "A"
         };
-        ThemeToggleButton.ToolTip = $"Theme: {mode.ToDisplayLabel()} — click to cycle";
+        ThemeToggleButton.ToolTip = $"{variant} ({mode.ToDisplayLabel()}) — click to cycle";
     }
 }

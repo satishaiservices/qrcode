@@ -17,28 +17,81 @@
             <StackPanel>
                 <Border Style="{StaticResource CardBorderStyle}" Margin="0,0,0,14">
                     <StackPanel>
-                        <TextBlock Text="Theme Mode" FontSize="14" FontWeight="SemiBold" Margin="0,0,0,10" />
+                        <TextBlock Text="Theme Mode" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource OnSurfaceBrush}" Margin="0,0,0,10" />
                         <WrapPanel>
-                            <RadioButton x:Name="ModeAutoRadio" Content="Auto (6 AM–6 PM)" GroupName="SettingsMode" Style="{StaticResource ChipRadioStyle}" Tag="Auto" Checked="OnThemeModeChanged" />
-                            <RadioButton x:Name="ModeDayRadio" Content="Light" GroupName="SettingsMode" Style="{StaticResource ChipRadioStyle}" Tag="Day" Checked="OnThemeModeChanged" />
-                            <RadioButton x:Name="ModeNightRadio" Content="Dark" GroupName="SettingsMode" Style="{StaticResource ChipRadioStyle}" Tag="Night" Checked="OnThemeModeChanged" />
+                            <RadioButton x:Name="ModeAutoRadio" Content="Auto (6 AM–6 PM)" GroupName="SettingsMode" Style="{StaticResource ChipRadioStyle}" Tag="Auto" Click="OnThemeModeClick" />
+                            <RadioButton x:Name="ModeDayRadio" Content="Light" GroupName="SettingsMode" Style="{StaticResource ChipRadioStyle}" Tag="Day" Click="OnThemeModeClick" />
+                            <RadioButton x:Name="ModeNightRadio" Content="Dark" GroupName="SettingsMode" Style="{StaticResource ChipRadioStyle}" Tag="Night" Click="OnThemeModeClick" />
                         </WrapPanel>
                     </StackPanel>
                 </Border>
 
+                <!-- 4 Interactive Color Theme Cards -->
                 <Border Style="{StaticResource CardBorderStyle}" Margin="0,0,0,14">
                     <StackPanel>
-                        <TextBlock Text="Color Theme" FontSize="14" FontWeight="SemiBold" Margin="0,0,0,10" />
-                        <RadioButton x:Name="PalCoffee" Content="Light Coffee (Default) / Night Coffee" GroupName="SettingsPal" Style="{StaticResource ChipRadioStyle}" Tag="Coffee" Checked="OnPaletteChanged" HorizontalAlignment="Stretch" />
-                        <RadioButton x:Name="PalSlate" Content="Slate Blue (Day / Night)" GroupName="SettingsPal" Style="{StaticResource ChipRadioStyle}" Tag="SlateBlue" Checked="OnPaletteChanged" HorizontalAlignment="Stretch" />
-                        <RadioButton x:Name="PalForest" Content="Forest Sage (Day / Night)" GroupName="SettingsPal" Style="{StaticResource ChipRadioStyle}" Tag="ForestSage" Checked="OnPaletteChanged" HorizontalAlignment="Stretch" />
-                        <RadioButton x:Name="PalGray" Content="Classic Gray (Day / Night)" GroupName="SettingsPal" Style="{StaticResource ChipRadioStyle}" Tag="ClassicGray" Checked="OnPaletteChanged" HorizontalAlignment="Stretch" />
+                        <TextBlock Text="Color Theme" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource OnSurfaceBrush}" Margin="0,0,0,10" />
+
+                        <Button x:Name="PalCoffeeBtn" Style="{StaticResource ThemeCardButtonStyle}" Tag="Coffee" Click="OnPaletteCardClick">
+                            <DockPanel>
+                                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                                    <TextBlock x:Name="PalCoffeeCheck" Text="✓ Active" FontSize="11.5" FontWeight="Bold" Foreground="{DynamicResource PrimaryBrush}" Margin="0,0,10,0" VerticalAlignment="Center" Visibility="Collapsed" />
+                                    <Ellipse Width="16" Height="16" Fill="#6F4E37" Stroke="#DFD2C3" StrokeThickness="1" Margin="0,0,4,0" />
+                                    <Ellipse Width="16" Height="16" Fill="#C8A27A" Stroke="#3D2F27" StrokeThickness="1" />
+                                </StackPanel>
+                                <StackPanel>
+                                    <TextBlock Text="Light Coffee (Default)" FontSize="13" FontWeight="SemiBold" />
+                                    <TextBlock Text="Warm Cream / Night Coffee" FontSize="11" Foreground="{DynamicResource OnSurfaceMutedBrush}" />
+                                </StackPanel>
+                            </DockPanel>
+                        </Button>
+
+                        <Button x:Name="PalSlateBtn" Style="{StaticResource ThemeCardButtonStyle}" Tag="SlateBlue" Click="OnPaletteCardClick">
+                            <DockPanel>
+                                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                                    <TextBlock x:Name="PalSlateCheck" Text="✓ Active" FontSize="11.5" FontWeight="Bold" Foreground="{DynamicResource PrimaryBrush}" Margin="0,0,10,0" VerticalAlignment="Center" Visibility="Collapsed" />
+                                    <Ellipse Width="16" Height="16" Fill="#355C7D" Stroke="#CBD5E1" StrokeThickness="1" Margin="0,0,4,0" />
+                                    <Ellipse Width="16" Height="16" Fill="#8FB3D9" Stroke="#2C3B4F" StrokeThickness="1" />
+                                </StackPanel>
+                                <StackPanel>
+                                    <TextBlock Text="Slate Blue" FontSize="13" FontWeight="SemiBold" />
+                                    <TextBlock Text="Cool Slate Day / Night" FontSize="11" Foreground="{DynamicResource OnSurfaceMutedBrush}" />
+                                </StackPanel>
+                            </DockPanel>
+                        </Button>
+
+                        <Button x:Name="PalForestBtn" Style="{StaticResource ThemeCardButtonStyle}" Tag="ForestSage" Click="OnPaletteCardClick">
+                            <DockPanel>
+                                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                                    <TextBlock x:Name="PalForestCheck" Text="✓ Active" FontSize="11.5" FontWeight="Bold" Foreground="{DynamicResource PrimaryBrush}" Margin="0,0,10,0" VerticalAlignment="Center" Visibility="Collapsed" />
+                                    <Ellipse Width="16" Height="16" Fill="#3F6A4E" Stroke="#C7D6C9" StrokeThickness="1" Margin="0,0,4,0" />
+                                    <Ellipse Width="16" Height="16" Fill="#94BFA0" Stroke="#2E3E35" StrokeThickness="1" />
+                                </StackPanel>
+                                <StackPanel>
+                                    <TextBlock Text="Forest Sage" FontSize="13" FontWeight="SemiBold" />
+                                    <TextBlock Text="Botanical Sage Day / Night" FontSize="11" Foreground="{DynamicResource OnSurfaceMutedBrush}" />
+                                </StackPanel>
+                            </DockPanel>
+                        </Button>
+
+                        <Button x:Name="PalGrayBtn" Style="{StaticResource ThemeCardButtonStyle}" Tag="ClassicGray" Click="OnPaletteCardClick" Margin="0">
+                            <DockPanel>
+                                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                                    <TextBlock x:Name="PalGrayCheck" Text="✓ Active" FontSize="11.5" FontWeight="Bold" Foreground="{DynamicResource PrimaryBrush}" Margin="0,0,10,0" VerticalAlignment="Center" Visibility="Collapsed" />
+                                    <Ellipse Width="16" Height="16" Fill="#4A4A4A" Stroke="#D1D1D1" StrokeThickness="1" Margin="0,0,4,0" />
+                                    <Ellipse Width="16" Height="16" Fill="#BDBDBD" Stroke="#383838" StrokeThickness="1" />
+                                </StackPanel>
+                                <StackPanel>
+                                    <TextBlock Text="Classic Gray" FontSize="13" FontWeight="SemiBold" />
+                                    <TextBlock Text="Neutral Gray Day / Night" FontSize="11" Foreground="{DynamicResource OnSurfaceMutedBrush}" />
+                                </StackPanel>
+                            </DockPanel>
+                        </Button>
                     </StackPanel>
                 </Border>
 
                 <Border Style="{StaticResource CardBorderStyle}">
                     <StackPanel>
-                        <TextBlock Text="Behavior" FontSize="14" FontWeight="SemiBold" Margin="0,0,0,10" />
+                        <TextBlock Text="Behavior" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource OnSurfaceBrush}" Margin="0,0,0,10" />
                         <CheckBox x:Name="AutoCopyCheck"
                                   Content="Auto-copy decoded text after scanning"
                                   Foreground="{DynamicResource OnSurfaceBrush}"
@@ -66,7 +119,7 @@
             <DockPanel>
                 <StackPanel DockPanel.Dock="Top">
                     <DockPanel Margin="0,0,0,10">
-                        <TextBlock Text="Local History" FontSize="14.5" FontWeight="SemiBold" VerticalAlignment="Center" />
+                        <TextBlock Text="Local History" FontSize="14.5" FontWeight="SemiBold" Foreground="{DynamicResource OnSurfaceBrush}" VerticalAlignment="Center" />
                         <Button Content="Clear All"
                                 Style="{StaticResource OutlinedButtonStyle}"
                                 Foreground="{DynamicResource ErrorBrush}"

@@ -116,12 +116,13 @@ public partial class DesktopColorPicker : Window
         var recent = _settingsManager.Current.RecentColors;
         if (recent.Count == 0)
         {
-            RecentColorsPanel.Children.Add(new TextBlock
+            var emptyText = new TextBlock
             {
                 Text = "No recent colors yet.",
-                FontSize = 11.5,
-                Foreground = (Brush)FindResource("OnSurfaceMutedBrush")
-            });
+                FontSize = 11.5
+            };
+            emptyText.SetResourceReference(TextBlock.ForegroundProperty, "OnSurfaceMutedBrush");
+            RecentColorsPanel.Children.Add(emptyText);
             return;
         }
 
@@ -136,9 +137,9 @@ public partial class DesktopColorPicker : Window
                 Cursor = Cursors.Hand,
                 ToolTip = hex,
                 Background = new SolidColorBrush(Color.FromRgb(parsed.R, parsed.G, parsed.B)),
-                BorderBrush = (Brush)FindResource("BorderBrushToken"),
                 BorderThickness = new Thickness(1)
             };
+            swatch.SetResourceReference(BorderBrushProperty, "BorderBrushToken");
             swatch.Click += (_, _) =>
             {
                 RgbToHsv(parsed.R, parsed.G, parsed.B, out _hue, out _saturation, out _value);

@@ -104,4 +104,29 @@ public sealed class ThemeAndSettingsTests : IDisposable
         Assert.Equal(ThemeMode.Auto, fallback.Current.ThemeMode);
         Assert.Equal(AppThemePalette.Coffee, fallback.Current.ThemePalette);
     }
+
+    [Fact]
+    public void ThemeManager_PersistsModeAndColorThemeAndFiresChangeEvent()
+    {
+        var settings = new SettingsManager(_settingsPath);
+        using var themeManager = new ThemeManager(settings);
+        var eventsFired = 0;
+        themeManager.ThemeChanged += (_, _) => eventsFired++;
+
+        themeManager.SetThemeMode(ThemeMode.Day);
+        Assert.Equal(ThemeMode.Day, themeManager.CurrentMode);
+        Assert.False(themeManager.IsDarkActive);
+
+        themeManager.SetColorTheme(AppThemePalette.SlateBlue);
+        Assert.Equal(AppThemePalette.SlateBlue, themeManager.CurrentPalette);
+
+        themeManager.CycleThemeMode();
+        Assert.Equal(ThemeMode.Night, themeManager.CurrentMode);
+        Assert.True(themeManager.IsDarkActive);
+
+        var reloaded = new SettingsManager(_settingsPath);
+        Assert.Equal(ThemeMode.Night, reloaded.Current.ThemeMode);
+        Assert.Equal(AppThemePalette.SlateBlue, reloaded.Current.ThemePalette);
+        Assert.Equal(3, eventsFired);
+    }
 }

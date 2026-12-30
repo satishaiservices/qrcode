@@ -36,15 +36,35 @@ public partial class SettingsView : UserControl
         ModeDayRadio.IsChecked = s.ThemeMode == ThemeMode.Day;
         ModeNightRadio.IsChecked = s.ThemeMode == ThemeMode.Night;
 
-        PalCoffee.IsChecked = s.ThemePalette == AppThemePalette.Coffee;
-        PalSlate.IsChecked = s.ThemePalette == AppThemePalette.SlateBlue;
-        PalForest.IsChecked = s.ThemePalette == AppThemePalette.ForestSage;
-        PalGray.IsChecked = s.ThemePalette == AppThemePalette.ClassicGray;
+        UpdatePaletteCard(PalCoffeeBtn, PalCoffeeCheck, s.ThemePalette == AppThemePalette.Coffee);
+        UpdatePaletteCard(PalSlateBtn, PalSlateCheck, s.ThemePalette == AppThemePalette.SlateBlue);
+        UpdatePaletteCard(PalForestBtn, PalForestCheck, s.ThemePalette == AppThemePalette.ForestSage);
+        UpdatePaletteCard(PalGrayBtn, PalGrayCheck, s.ThemePalette == AppThemePalette.ClassicGray);
 
         AutoCopyCheck.IsChecked = s.AutoCopyOnScan;
         PreviewLinksCheck.IsChecked = s.PreviewLinksBeforeOpening;
         SaveHistoryCheck.IsChecked = s.SaveHistory;
         _isSyncingUi = false;
+    }
+
+    private static void UpdatePaletteCard(Button card, TextBlock checkmark, bool isSelected)
+    {
+        if (isSelected)
+        {
+            card.SetResourceReference(BackgroundProperty, "PrimaryContainerBrush");
+            card.SetResourceReference(BorderBrushProperty, "PrimaryBrush");
+            card.SetResourceReference(ForegroundProperty, "OnPrimaryContainerBrush");
+            card.BorderThickness = new Thickness(2);
+            checkmark.Visibility = Visibility.Visible;
+        }
+        else
+        {
+            card.SetResourceReference(BackgroundProperty, "BgBrush");
+            card.SetResourceReference(BorderBrushProperty, "BorderBrushToken");
+            card.SetResourceReference(ForegroundProperty, "OnSurfaceBrush");
+            card.BorderThickness = new Thickness(1);
+            checkmark.Visibility = Visibility.Collapsed;
+        }
     }
 
     public void RefreshHistory()
@@ -63,23 +83,23 @@ public partial class SettingsView : UserControl
         EmptyHistoryText.Visibility = items.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
     }
 
-    private void OnThemeModeChanged(object sender, RoutedEventArgs e)
+    private void OnThemeModeClick(object sender, RoutedEventArgs e)
     {
         if (_isSyncingUi || sender is not RadioButton { Tag: string tag }) return;
         if (Enum.TryParse<ThemeMode>(tag, out var mode))
         {
-            _settingsManager.SetThemeMode(mode);
-            _themeManager.Apply(mode, _settingsManager.Current.ThemePalette);
+            _themeManager.SetThemeMode(mode);
+            SyncFromSettings();
         }
     }
 
-    private void OnPaletteChanged(object sender, RoutedEventArgs e)
+    private void OnPaletteCardClick(object sender, RoutedEventArgs e)
     {
-        if (_isSyncingUi || sender is not RadioButton { Tag: string tag }) return;
+        if (_isSyncingUi || sender is not Button { Tag: string tag }) return;
         if (Enum.TryParse<AppThemePalette>(tag, out var palette))
         {
-            _settingsManager.SetThemePalette(palette);
-            _themeManager.Apply(_settingsManager.Current.ThemeMode, palette);
+            _themeManager.SetColorTheme(palette);
+            SyncFromSettings();
         }
     }
 

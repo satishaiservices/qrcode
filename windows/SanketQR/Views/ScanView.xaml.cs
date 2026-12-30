@@ -111,7 +111,7 @@ public partial class ScanView : UserControl
         if (e.Data.GetDataPresent(DataFormats.FileDrop))
         {
             e.Effects = DragDropEffects.Copy;
-            DropZoneBorder.BorderBrush = (System.Windows.Media.Brush)FindResource("PrimaryBrush");
+            DropZoneBorder.SetResourceReference(Border.BorderBrushProperty, "PrimaryBrush");
             DropZoneBorder.BorderThickness = new Thickness(2);
         }
         else
@@ -123,13 +123,13 @@ public partial class ScanView : UserControl
 
     private void OnDragLeave(object sender, DragEventArgs e)
     {
-        DropZoneBorder.BorderBrush = (System.Windows.Media.Brush)FindResource("BorderBrushToken");
+        DropZoneBorder.SetResourceReference(Border.BorderBrushProperty, "BorderBrushToken");
         DropZoneBorder.BorderThickness = new Thickness(1);
     }
 
     private async void OnDrop(object sender, DragEventArgs e)
     {
-        DropZoneBorder.BorderBrush = (System.Windows.Media.Brush)FindResource("BorderBrushToken");
+        DropZoneBorder.SetResourceReference(Border.BorderBrushProperty, "BorderBrushToken");
         DropZoneBorder.BorderThickness = new Thickness(1);
 
         if (e.Data.GetData(DataFormats.FileDrop) is not string[] files || files.Length == 0)
