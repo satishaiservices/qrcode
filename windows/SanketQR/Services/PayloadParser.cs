@@ -170,7 +170,7 @@ public static class PayloadParser
             return ParseUrl("http://" + trimmed, trimmed);
         }
 
-        return DetectGs1Barcode(trimmed) ?? new ParsedPayload.Text(raw);
+        return (ParsedPayload?)DetectGs1Barcode(trimmed) ?? new ParsedPayload.Text(raw);
     }
 
     private static ParsedPayload.Url ParseUrl(string candidateUrl, string originalRaw)
